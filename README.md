@@ -2,7 +2,7 @@
 
 Agent skill + Python toolkit for **production-ready 2D pixel game art** — sprite sheets,
 character animation atlases, props, VFX, and **Tiled tilesets** — built with **Pillow** and
-exported for the [Afire](https://hoihky.github.io/afire/) game engine.
+exported for the [Afire](https://hoihky.github.io/AfireGame/) game engine.
 
 **Introduction (web):** [docs/index.html](docs/index.html) · **Agent entry:** [SKILL.md](SKILL.md)
 
