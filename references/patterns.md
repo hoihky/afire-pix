@@ -1,7 +1,7 @@
 # Layout patterns
 
 **Production standard:** Art must read at **1×** in-engine and match the bar in `SKILL.md`
-(silhouette, palette budget, stable animation pivots, Spark-ready export). This doc covers
+(silhouette, palette budget, stable animation pivots, Afire-ready export). This doc covers
 sizes and construction order.
 
 ## Canvas sizes (characters)
@@ -29,16 +29,16 @@ Squint-test the silhouette at 1×; if it fails, do not proceed to animation or a
 
 ## Tiles (production terrain kits)
 
-- **Tile size:** lock one size per kit ( **16×16** is the Spark demo default).
+- **Tile size:** lock one size per kit ( **16×16** is the Afire demo default).
 - **Kit minimum:** ground fill, straight edges, inner/outer corners, optional transition to a second biome.
 - **Props:** crates, rocks, signs as separate tile indices — not stretched ground tiles.
-- **Gameplay:** every walkable/solid tile gets correct `TileProps` at export ([spark-export.md](spark-export.md)).
+- **Gameplay:** every walkable/solid tile gets correct `TileProps` at export ([afire-export.md](afire-export.md)).
 - **Visual:** same light direction and palette ramp as characters in the same game pack.
 - Leave 0–1 px inner highlight on top surfaces for readability at 1×.
 
 ## Animation layout
 
-Pack frames left-to-right in the atlas; **row 0 is the bottom row** in Spark’s UV math.
+Pack frames left-to-right in the atlas; **row 0 is the bottom row** in Afire’s UV math.
 When planning a sheet, lay out in code in linear order 0..N-1 matching that grid.
 Plan `columns` so the grid has minimal empty cells; run `validate` before ship.
 

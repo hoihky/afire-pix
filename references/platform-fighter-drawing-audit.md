@@ -1,6 +1,6 @@
 # Platform fighter drawing audit (male_hero)
 
-**Status:** Working notes for incremental fixes in `scripts/sparkpix/` and `pixel-art/male_hero/`.  
+**Status:** Working notes for incremental fixes in `scripts/afirepix/` and `pixel-art/male_hero/`.  
 **Last reviewed:** 2026-11-08 (preview idle vs `pixel-art/_study/male_hero_ref/design/source_1x.png`).
 
 ## Executive summary
@@ -104,7 +104,7 @@ Check **`out/preview_idle.png`** (8×) and **`out/parity_ref_vs_gen.png`**.
 
 ### Phase A — Stabilize API (scripts only, minimal visual change)
 
-- [x] **A1** `scripts/sparkpix/platform_fighter.py` — `draw_platform_fighter_frame` + canonical layer order.
+- [x] **A1** `scripts/afirepix/platform_fighter.py` — `draw_platform_fighter_frame` + canonical layer order.
 - [x] **A2** `PlatformArmOffsets` / `back_arm_chain` / `front_arm_chain` in `platform_fighter.py`.
 - [x] **A3** `male_hero/build.py` calls shared draw (`FIGHTER_DRAW` config); local draw helpers removed.
 - [x] **A4** Regional idle gates — `platform_parity.py` + `parity_male_hero.py` (`regions_ok`).
@@ -132,7 +132,7 @@ Check **`out/preview_idle.png`** (8×) and **`out/parity_ref_vs_gen.png`**.
 - [x] **D1** `draw_arm_gi` uses `limb_shaded` (+ `min_radius=1` on compact back arm).
 - [x] **D2** `draw_torso_gi` compact `gi_top = shoulder + 4` + collar on gi top (shirt mass below joint).
 - [x] **D3** Scarf stamps — `extract_ref_male_hero_scarf.py`, `platform_ref_scarf.py`, `Rig.scarf_stamp_clip/frame` (idle/walk/run; jump+ procedural).
-- [x] **D4** Walk/run feet on `FOOT_Y`; scarf/boot/shadow capped at `FOOT_Y`; art clip + atlas `foot_drift` uses Spark contact row (min Y).
+- [x] **D4** Walk/run feet on `FOOT_Y`; scarf/boot/shadow capped at `FOOT_Y`; art clip + atlas `foot_drift` uses Afire contact row (min Y).
 
 **Done when:** critique has no `foot_drift`; walk strip contact row stable.
 
@@ -147,14 +147,14 @@ Check **`out/preview_idle.png`** (8×) and **`out/parity_ref_vs_gen.png`**.
 
 | File | Role |
 |------|------|
-| `scripts/sparkpix/platform_style.py` | `P128`, `FOOT_Y`, anchors |
-| `scripts/sparkpix/platform_face.py` | `FighterHeadLook`, ref vs JRPG head |
-| `scripts/sparkpix/platform_ref_hair.py` | Hair stamps, `REF_DESIGN_FACE_Y_ADJ` |
-| `scripts/sparkpix/platform_body.py` | Gi, arms (`ArmPass`), neck |
-| `scripts/sparkpix/platform_scarf.py` | Scarf mass |
-| `scripts/sparkpix/platform_outfit.py` | Style dispatch (incomplete for fighter order) |
-| `scripts/sparkpix/hero_config.py` | Knobs, clip table |
-| `scripts/sparkpix/render.py` | Outline, `limb_shaded` |
+| `scripts/afirepix/platform_style.py` | `P128`, `FOOT_Y`, anchors |
+| `scripts/afirepix/platform_face.py` | `FighterHeadLook`, ref vs JRPG head |
+| `scripts/afirepix/platform_ref_hair.py` | Hair stamps, `REF_DESIGN_FACE_Y_ADJ` |
+| `scripts/afirepix/platform_body.py` | Gi, arms (`ArmPass`), neck |
+| `scripts/afirepix/platform_scarf.py` | Scarf mass |
+| `scripts/afirepix/platform_outfit.py` | Style dispatch (incomplete for fighter order) |
+| `scripts/afirepix/hero_config.py` | Knobs, clip table |
+| `scripts/afirepix/render.py` | Outline, `limb_shaded` |
 | `scripts/extract_ref_male_hero_hair.py` | Regenerate hair JSON |
 | `scripts/parity_male_hero.py` | Coarse parity |
 | `pixel-art/male_hero/build.py` | Rigs, exports, offsets (should shrink) |

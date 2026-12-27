@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-# ``filename`` is only used under ``SPARK_PIX_REF_ASSETS`` / ``_ref_assets``; strips in
+# ``filename`` is only used under ``AFIRE_PIX_REF_ASSETS`` / ``_ref_assets``; strips in
 # ``pixel-art/_study/male_hero_ref/<clip>/source_1x.png`` are resolved automatically.
 CLIP_TABLE: dict[str, tuple[int, str]] = {
     "idle": (10, "idle_strip.png"),
@@ -124,11 +124,11 @@ def analyze_strip(strip_path: Path, *, frames: int = 10) -> dict:
 
 
 def default_assets_root() -> Path:
-    """Optional local strips: ``SPARK_PIX_REF_ASSETS`` or ``pixel-art/_ref_assets``."""
+    """Optional local strips: ``AFIRE_PIX_REF_ASSETS`` or ``pixel-art/_ref_assets``."""
     import os
 
     root = Path(__file__).resolve().parents[1]
-    env = os.environ.get("SPARK_PIX_REF_ASSETS", "").strip()
+    env = os.environ.get("AFIRE_PIX_REF_ASSETS", "").strip()
     if env:
         p = Path(env).expanduser()
         if p.is_dir():

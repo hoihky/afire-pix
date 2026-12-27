@@ -1,4 +1,4 @@
-# Character & rig API (`scripts/sparkpix`)
+# Character & rig API (`scripts/afirepix`)
 
 Use these helpers in **`build.py`** so humanoid art stays on the production bar in
 [humanoid-hero.md](humanoid-hero.md) and [validations.md](validations.md). Do **not**
@@ -9,10 +9,10 @@ Import pattern:
 ```python
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from sparkpix import Sprite, ramp
-from sparkpix import character as ch
-from sparkpix import rig
-from sparkpix import render as rd
+from afirepix import Sprite, ramp
+from afirepix import character as ch
+from afirepix import rig
+from afirepix import render as rd
 ```
 
 ## Draw order (side view +X)
@@ -28,7 +28,7 @@ from sparkpix import render as rd
 | 7 | Front leg | `ch.platformer_leg(..., back=False)` — **radius ≥ 3** on shin |
 | 8 | Head | `ch.profile_head_facing_right` or `ch.mech_head_facing_right` |
 | 9 | Front arm + weapon | Weapon in front when not windup |
-| 10 | Slash / sparks | After body |
+| 10 | Slash / afires | After body |
 | 11 | Hull outline | **`ch.finish_production_humanoid(ink)`** — **not** on ghost stamps |
 
 Optional orchestrator: `ch.draw_humanoid_layer_order(...)` with callables for each step.
@@ -42,11 +42,13 @@ Optional orchestrator: `ch.draw_humanoid_layer_order(...)` with callables for ea
 | `torso_hoodie(...)` | Hoodie + shirt + shorts waist |
 | `profile_head_facing_right(...)` | Wrapper → `jrpg_face.draw_jrpg_profile_head`; pass **`look=JrpgHeadLook(...)`** |
 | `fighter_head_facing_right(...)` | Wrapper → `platform_face.draw_fighter_profile_head`; **`look=FighterHeadLook(...)`** |
-| `JrpgHeadLook` | `scripts/sparkpix/jrpg_face.py` — hair/eye/forehead/beard knobs |
+| `JrpgHeadLook` | `scripts/afirepix/jrpg_face.py` — hair/eye/forehead/beard knobs |
 | `FighterHeadLook` | `platform_face.py` — default **`ref_design`** (132-px stamp from design sheet; palette only), or **`hero_spiky`** JRPG spiky @ q=0; forward eye, blush |
 | `jrpg_body` | `draw_q_tunic_torso`, `draw_q_long_coat_torso`, `draw_q_leg`, arm helpers, **`draw_q_chest_bridge`** |
 | `platform_body` | `draw_torso_gi`, `draw_shorts_leg`, `draw_arm_gi`, `draw_chest_bridge` |
-| `platform_scarf` | `draw_scarf_mass(neck, phase, behind=)` |
+| `platform_scarf` | `draw_scarf_mass(neck, phase, behind=)` — **front knot stamps OK; back tail prefer procedural** ([platform-fighter.md](platform-fighter.md)) |
+| `platform_fighter` | `draw_platform_fighter_frame` / `PlatformArmOffsets` — canonical 128 draw order |
+| `scaffold` / `ship` / `parity` / `ref_extract` | CLI: `afirepix scaffold|ship|parity|extract` — [ship-pipeline.md](ship-pipeline.md) |
 | `platform_vfx` | `draw_slash_arc`, `draw_spark_streak` |
 | `platform_style` | **`P128`**, **`FOOT_Y`**, default joint tuples |
 | **`hero_config`** | **`CharacterPalette`**, **`JrpgHeroKnobs`** / **`PlatformHeroKnobs`**, **`AnimationPlan`**, style id lists — [hero-config.md](hero-config.md) |
@@ -88,10 +90,10 @@ Run after export (or from `build.py`):
 
 ```bash
 PYTHONPATH=scripts python3 scripts/critique.py pixel-art/<name>/out
-# or: python -m sparkpix critique pixel-art/<name>/out --frames 0,12,30
+# or: python -m afirepix critique pixel-art/<name>/out --frames 0,12,30
 ```
 
-Requires **`*.spark-quality.json`** (from `write_quality_sidecar`) for outline ink checks.
+Requires **`*.afire-quality.json`** (from `write_quality_sidecar`) for outline ink checks.
 
 | Check | Meaning |
 |-------|---------|
@@ -104,7 +106,7 @@ Requires **`*.spark-quality.json`** (from `write_quality_sidecar`) for outline i
 
 Use `--strict` to fail CI on warnings.
 
-## Quality sidecar (`*.spark-quality.json`)
+## Quality sidecar (`*.afire-quality.json`)
 
 Written next to the atlas by `build.py`:
 

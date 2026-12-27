@@ -1,0 +1,32 @@
+{
+  "regions": [
+    {
+      "name": "iris_pixels",
+      "kind": "exact_color",
+      "color": "#59c135",
+      "require_ge": 1
+    },
+    {
+      "name": "face_skin_roi",
+      "kind": "male_hero_face_skin",
+      "roi": [54, 44, 76, 62],
+      "frac": 0.55,
+      "abs_tol": 18
+    },
+    {
+      "name": "back_glove_pixels",
+      "kind": "count_colors",
+      "roi": [52, 64, 68, 78],
+      "colors": ["#5c2c4f", "#a24e57", "#7d5556"],
+      "frac": 0.45,
+      "abs_tol": 20
+    },
+    {
+      "name": "back_glove_bbox",
+      "kind": "color_bbox",
+      "roi": [52, 64, 68, 78],
+      "colors": ["#5c2c4f", "#a24e57", "#7d5556"],
+      "tol": 4
+    }
+  ]
+}

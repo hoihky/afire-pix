@@ -40,7 +40,7 @@ When viewing a reference still or GIF, record:
 |--------|------------------|
 | Clips present | idle, walk, run, jump, dash, attack, hit, die, … |
 | **Attack phases** | ready → **windup** (frames) → **snap** (frames) → **VFX hold** → recovery |
-| Windup | Crouch depth; hand on hilt; charge spark/glint |
+| Windup | Crouch depth; hand on hilt; charge afire/glint |
 | Speed FX | Afterimage ghosts; motion lines; smear on weapon |
 | Slash VFX | Crescent arc; color (white/cyan); frames held after body stops |
 | Locomotion | Walk frame count; foot on baseline; knee bend |
@@ -57,7 +57,7 @@ When viewing a reference still or GIF, record:
 Example pattern (many action platformers / katana dash clips):
 
 1. **Combat idle** — low stance, weight forward, weapon ready.
-2. **Windup** — several frames: crouch, grip weapon, optional **hilt spark**.
+2. **Windup** — several frames: crouch, grip weapon, optional **hilt afire**.
 3. **Burst** — dash or lunge; **solid silhouette afterimages** behind motion.
 4. **Strike** — 1–2 frames of blade motion + **multi-angle smear**.
 5. **Impact** — **large crescent slash** lingering 2–3 frames.
@@ -156,7 +156,7 @@ Document these so Phase 3 matches art direction ([hero-config.md](hero-config.md
 - FOOT_Y, baseline rule, rig fields (hip, knees, feet, weapon_angle, trails, hilt_spark, slash_arc, ghost_offsets)
 
 ## Export
-- Atlas columns; Spark clip names; validate before ship
+- Atlas columns; Afire clip names; validate before ship
 
 ## Anti-patterns
 - Tracing reference pixels; stick limbs; skipping windup; hand-editing PNGs

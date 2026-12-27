@@ -14,7 +14,7 @@ See `SKILL.md` deliverable types and [validations.md](validations.md) before shi
 | Hit / hurt | 2–4 | 10–12, `loop=false` |
 | Die | 4–8 | 6–10, `loop=false` |
 
-Use `set_duration(ms)` per frame for GIF; use `tag_clip(..., fps=)` for Spark clips.
+Use `set_duration(ms)` per frame for GIF; use `tag_clip(..., fps=)` for Afire clips.
 Document the clip table in the `build.py` module docstring for engineers.
 
 ## Puppeting
@@ -40,10 +40,10 @@ For side-view +X characters, align the **baseline row** across idle, walk, run, 
 ```python
 s.tag_clip("idle", 0, 3, fps=4, loop=True)   # frames 0..3 inclusive
 s.tag_clip("walk", 4, 9, fps=10, loop=True)  # 6 frames
-s.save_spritesheet("out/hero", columns=4, spark_json=True)
+s.save_spritesheet("out/hero", columns=4, afire_json=True)
 ```
 
-After export, run `python -m sparkpix validate out/` and verify clip `firstFrame + frameCount` ≤ total frames.
+After export, run `python -m afirepix validate out/` and verify clip `firstFrame + frameCount` ≤ total frames.
 
 ## Reference
 

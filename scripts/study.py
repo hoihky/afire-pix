@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from sparkpix.export import save_png, scale_nearest
+from afirepix.export import save_png, scale_nearest
 
 
 def _color_report(img: Image.Image, source_name: str) -> dict:

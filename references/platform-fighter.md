@@ -17,7 +17,7 @@ Do not mix scales in one `build.py`.
 - **`P128` = anchored `Q64`** — design sheet feet on row **~79** (`ANCHOR_X=34`, `ANCHOR_Y=18`), not full-frame `FOOT_Y=124`.
 - Locomotion clips stay on that baseline ±1 px on walk/run.
 - Default joints: `foot_f`, `foot_b`, `knee_*`, `hip`, `shoulder`, `elbow`, `hand`, `neck`, `head`.
-- Rig fields beyond JRPG: **`scarf_phase`** (0–1 loop), **`slash`**, **`spark`**, **`dash_ghost`**.
+- Rig fields beyond JRPG: **`scarf_phase`** (0–1 loop), **`slash`**, **`afire`**, **`dash_ghost`**.
 
 `rig.apply_shift(dy, lean, …, neck=)` must run in **`finalize()`** before draw.
 
@@ -39,13 +39,31 @@ Add `combo_2` / `combo_3` when reference strips are provided.
 
 ## Draw order (128 fighter)
 
+Canonical: `draw_platform_fighter_frame` / `draw_platform_fighter_content`.
+
 1. Dash ghost — `ch.stamp_silhouette_ghost` (**no** outline inside `draw_fn`).
 2. Ground shadow — `ch.drop_shadow_oval`.
-3. Back leg, **back arm upper**, gi torso, front leg, **back arm lower**, neck, `hair_back`.
-4. Front scarf knot, front arm, **back scarf tail**, `face_front`.
-6. Head `face_front` (skin + traced bangs + eye **on top** of arm/scarf).
-7. Slash / spark (`platform_vfx`).
-8. **`ch.finish_selective_humanoid(OUTLINE_BUCKETS)`**.
+3. Back leg → **back arm upper** → gi torso → chest bridge → front leg → **back arm lower** → neck → `hair_back`.
+4. **Front scarf knot** (stamps) → front arm.
+5. **Back scarf tail** (procedural fill) — after limbs/hair so the gi does not punch holes.
+6. **`face_front`** (skin + bangs + eye) — **after** back scarf so iris is not overpainted.
+7. Slash / afire (`platform_vfx`).
+8. **`ch.finish_selective_humanoid(OUTLINE_BUCKETS)`** + foot clip (preserve scarf RGB).
+
+## Scarf rules (production lessons)
+
+| Layer | Source | Why |
+|-------|--------|-----|
+| Front knot | Reference stamps (`ref_male_hero_scarf.json` / `draw_ref_male_hero_scarf(..., behind=False)`) | Matches strip knot + blush edge |
+| Back tail | **Procedural** `draw_scarf_mass(..., behind=True)` keyed by `tip_world_x` / `tip_dy` | Stamp-only tails read as **isolated dots** (sparse islands under opaque gi) |
+
+Do **not**:
+
+- Blindly union design-sheet scarf pixels onto strip stamps (adds floaters above the head and disconnected foot-row islands).
+- Draw the back tail **before** torso/legs (body paints over stamps → only gap-visible magenta specks remain).
+- Draw the back tail **after** `face_front` (scarf can cover the iris).
+
+Strip tip parity (`scarf_tip_parity.py` / `afirepix ship`): tip X err ≤ 2 px. Idle strip tails end near **waist**, not necessarily `FOOT_Y` — a foot-length drape is a design choice, not strip parity.
 
 ## Face read (fighter)
 
@@ -56,17 +74,18 @@ Add `combo_2` / `combo_3` when reference strips are provided.
 ## Quality gates
 
 ```bash
+python -m afirepix ship male_hero
+# or stepwise:
 PYTHONPATH=scripts python3 pixel-art/male_hero/build.py
-PYTHONPATH=scripts python3 scripts/critique.py pixel-art/male_hero/out
-PYTHONPATH=scripts python3 scripts/validate.py pixel-art/male_hero/out
+python -m afirepix critique pixel-art/male_hero/out
+python -m afirepix validate pixel-art/male_hero/out
+python -m afirepix parity pixel-art/male_hero/out --ref pixel-art/_study/male_hero_ref/design/source_1x.png
 ```
 
 Compare `preview_idle.png` (8×) to reference idle strip. **`frame0_art.png`** is upright art space
-(Spark atlases flip Y on export — use art frame for parity, not `male_hero.png` cell 0).
+(Afire atlases flip Y on export — use art frame for parity, not `male_hero.png` cell 0).
 
-```bash
-python3 scripts/parity_male_hero.py
-```
+Thin wrapper (same as CLI): `python3 scripts/parity_male_hero.py`
 
 Target: `foot_delta_y` ≤ 3, `overlap_hex` ≥ 8 vs design study, plus **regional** idle checks
 (`regions_ok` in `out/parity_report.json`):
@@ -78,7 +97,7 @@ Target: `foot_delta_y` ≤ 3, `overlap_hex` ≥ 8 vs design study, plus **region
 | `back_glove_pixels` | Glove ramp in back-hand ROI ``x52–67, y64–77`` (excludes front-fist column) |
 | `back_glove_bbox` | Same-ROI glove bbox within 4px of ref |
 
-Shared draw: ``sparkpix.platform_fighter.draw_platform_fighter_frame`` (arm offsets:
+Shared draw: ``afirepix.platform_fighter.draw_platform_fighter_frame`` (arm offsets:
 ``PlatformArmOffsets`` / ``DEFAULT_PLATFORM_ARM_OFFSETS``).
 
 ### Scarf keys (idle / walk / run)
@@ -103,7 +122,7 @@ Root-cause analysis and **incremental fix checklist** (Phases A–E):
 1. **Scripts + docs** — `platform_*` modules, this file, drawing audit, `SKILL.md` routing. **(current)**
 2. **`male_hero` MVP** — all clips export; shared `draw_platform_fighter_frame` (audit Phase A).
 3. **Parity pass** — regional parity (eye, back hand, face ROI); tune scarf keys; skeleton calibration (audit Phases B–D).
-4. **Spark ship** — copy `out/` atlas + JSON to game assets when requested.
+4. **Afire ship** — copy `out/` atlas + JSON to game assets when requested.
 5. **Extra combos** — frame scripts from new reference PNGs only.
 
 Reference implementation: **`pixel-art/male_hero/build.py`** + **`PROMPT.md`**.

@@ -14,13 +14,13 @@ Same **64×64** cell as standard heroes; feet on **`FOOT_Y = 61`**.
 | Torso | **~18–22%** | Shorter hoodie/tunic block (`torso_hoodie(..., cute=True)`) |
 | Legs | **~28–32%** | Stubby; knees near row **54** |
 
-Shared skeleton defaults: **`sparkpix.q_style.Q64`** — import in every Q hero `build.py`.
+Shared skeleton defaults: **`afirepix.q_style.Q64`** — import in every Q hero `build.py`.
 
 ## API
 
 ```python
-from sparkpix.q_style import Q64, FOOT_Y, KNEE_Y, MIN_HEIGHT_FILL
-from sparkpix.jrpg_face import JrpgHeadLook
+from afirepix.q_style import Q64, FOOT_Y, KNEE_Y, MIN_HEIGHT_FILL
+from afirepix.jrpg_face import JrpgHeadLook
 
 HEAD_LOOK = JrpgHeadLook(hair_style="spiky", eye_style="vertical", forehead="bandana")
 

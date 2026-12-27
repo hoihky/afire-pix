@@ -7,10 +7,10 @@ Built-in presets (`Sprite(palette="name")`):
 
 | Name | Use |
 |------|-----|
-| `spark_neutral` | UI, stone, metal |
-| `spark_forest` | outdoor platformer |
-| `spark_dungeon` | interior, purple stone + torch orange |
-| `spark_sky` | sky + clouds |
+| `afire_neutral` | UI, stone, metal |
+| `afire_forest` | outdoor platformer |
+| `afire_dungeon` | interior, purple stone + torch orange |
+| `afire_sky` | sky + clouds |
 
 Custom: pass a list of hex strings or `ramp("#hex", 5) + ["#1a1c2c"]`.
 
@@ -29,13 +29,13 @@ One transparent color only: `(0,0,0,0)` — do not use near-black alpha.
 Import in every production `build.py`:
 
 ```python
-from sparkpix.game_palette import GRASS, INK, SPARK_GAME, palette_for_sprite
+from afirepix.game_palette import GRASS, INK, AFIRE_GAME, palette_for_sprite
 ```
 
 Optional JSON export for designers:
 
 ```bash
-python -m sparkpix palette export pixel-art/_shared/spark_game.palette.json
+python -m afirepix palette export pixel-art/_shared/afire_game.palette.json
 ```
 
 See `pixel-art/_shared/README.md`. Characters and tilesets in the same game should pull from the same module so grass, stone, and skin tones harmonize.

@@ -22,18 +22,19 @@ Agents: minimum **2** critique passes on 8× previews before checking boxes.
 
 ## Export & engine
 
-- [ ] `python -m sparkpix validate pixel-art/<name>/out` passes for atlases.
-- [ ] **`python -m sparkpix critique pixel-art/<name>/out`** — sidecar present; no stick legs / weak outline on sampled frames.
-- [ ] Spark manifest: `columns × rows` fits all frames; every clip within `[0, frameCount)`.
+- [ ] Prefer **`python -m afirepix ship <name>`** (build → critique → validate → optional parity → privacy).
+- [ ] Or stepwise: `validate` + **`critique --strict`** — sidecar present; no stick legs / weak outline.
+- [ ] Afire manifest: `columns × rows` fits all frames; every clip within `[0, frameCount)`.
 - [ ] Texture filenames in JSON match shipped PNGs; **1×** master PNG (previews are not game assets).
-- [ ] **Tilesets:** `tilewidth` / `tileheight` match art; `spark_walkable` / `spark_collision` / `spark_blocks_pathfinding` set on gameplay tiles.
+- [ ] **Tilesets:** `tilewidth` / `tileheight` match art; `afire_walkable` / `afire_collision` / `afire_blocks_pathfinding` set on gameplay tiles.
 - [ ] TSX + PNG pair exported together; spot-check one solid and one walkable tile in Tiled if user maps levels.
+- [ ] Fighter with design study: regional **parity** OK (`parity_regions.json` / `afirepix parity`).
 
 ## Process & repo hygiene
 
-- [ ] Only `build.py` changed — exported PNGs regenerated, not hand-painted.
+- [ ] Only `build.py` (and intentional JSON keys) changed — exported PNGs regenerated, not hand-painted.
 - [ ] Deterministic output (no unseeded randomness).
-- [ ] `./scripts/audit_privacy.sh` passes before push (no home paths or secrets).
+- [ ] `./scripts/audit_privacy.sh` passes before push (no home paths or secrets) — included in `ship` unless `--no-privacy`.
 
 ## Quality gate (reject ship)
 

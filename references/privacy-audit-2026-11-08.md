@@ -1,6 +1,6 @@
 # Privacy audit report — 2026-11-08
 
-Scope: scripts, config, markdown, and Python under `spark-pix` (workspace + git-tracked).
+Scope: scripts, config, markdown, and Python under `afire-pix` (workspace + git-tracked).
 
 ## Commands run
 
@@ -25,7 +25,7 @@ Scope: scripts, config, markdown, and Python under `spark-pix` (workspace + git-
 
 **File:** `scripts/scarf_keys_from_strips.py`  
 **Was:** Hardcoded path under `~/.cursor/projects/` using a Cursor-encoded machine slug (username + project path).  
-**Fix:** Use `SPARK_PIX_REF_ASSETS` env or `pixel-art/_ref_assets`; strips default to `pixel-art/_study/male_hero_ref/<clip>/source_1x.png`.
+**Fix:** Use `AFIRE_PIX_REF_ASSETS` env or `pixel-art/_ref_assets`; strips default to `pixel-art/_study/male_hero_ref/<clip>/source_1x.png`.
 
 ### 2. Chat-upload filenames in repo metadata
 
@@ -52,7 +52,7 @@ Scope: scripts, config, markdown, and Python under `spark-pix` (workspace + git-
 - [ ] `./scripts/audit_privacy.sh --all` passes
 - [ ] No `Path.home() / ".cursor" / "projects" / Users-...` in committed code
 - [ ] Reference art only under `pixel-art/_study/` (ignored) or sanitized `_study` exports
-- [ ] Optional local strips: `export SPARK_PIX_REF_ASSETS=...` in shell only
+- [ ] Optional local strips: `export AFIRE_PIX_REF_ASSETS=...` in shell only
 - [ ] Before push: `./scripts/audit_privacy.sh` (tracked) + validate/critique on packs
 
 ## Related

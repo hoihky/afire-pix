@@ -15,8 +15,8 @@ Side view **+X**, **no mouth**. Q heroes: jaw overlaps **`draw_q_chest_bridge`**
 | Knob | Examples |
 |------|----------|
 | `hair_style` | `spiky`, `puffy`, `flowing`, `quiff`, `short` |
-| `eye_style` | `vertical`, `hero`, `expressive` (3×4 iris + sparkle) |
+| `eye_style` | `vertical`, `hero`, `expressive` (3×4 iris + afirele) |
 | `beard` | `True` — uses `_draw_beard_bushy` |
 | `fringe_over_eye` | Top row hair shadow on vertical eye |
 
-Implementation: `scripts/sparkpix/jrpg_face.py` via `character.profile_head_facing_right`.
+Implementation: `scripts/afirepix/jrpg_face.py` via `character.profile_head_facing_right`.

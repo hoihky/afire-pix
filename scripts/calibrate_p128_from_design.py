@@ -11,12 +11,12 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "pixel-art" / "_study" / "male_hero_ref" / "design" / "source_1x.png"
-OUT = ROOT / "scripts" / "sparkpix" / "ref_male_hero_landmarks.json"
+OUT = ROOT / "scripts" / "afirepix" / "ref_male_hero_landmarks.json"
 
 
 def main() -> int:
     sys.path.insert(0, str(ROOT / "scripts"))
-    from sparkpix.platform_style import FOOT_Y, P128
+    from afirepix.platform_style import FOOT_Y, P128
     if not SRC.is_file():
         print(f"missing {SRC}", file=sys.stderr)
         return 1

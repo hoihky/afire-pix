@@ -1,7 +1,7 @@
 # Hero configuration knobs
 
 Developers control shipped art **at the top of `pixel-art/<name>/build.py`** and in
-**`PROMPT.md`**. Implementation lives in `scripts/sparkpix/hero_config.py` plus style
+**`PROMPT.md`**. Implementation lives in `scripts/afirepix/hero_config.py` plus style
 dispatchers (`platform_outfit`, `platform_weapon`, `jrpg_face`, `platform_face`).
 
 ## Quick map
@@ -42,8 +42,8 @@ Production prompts: each pack’s **`PROMPT.md`**. Template for new assets:
 ## `build.py` pattern
 
 ```python
-from sparkpix.color import ramp
-from sparkpix.hero_config import (
+from afirepix.color import ramp
+from afirepix.hero_config import (
     AnimationPlan,
     CharacterPalette,
     EyeColors,
@@ -51,11 +51,11 @@ from sparkpix.hero_config import (
     PLATFORM_CLIP_TABLE,
     validate_knobs,
 )
-from sparkpix.jrpg_face import JrpgHeadLook  # JRPG track
-from sparkpix.platform_face import FighterHeadLook
-from sparkpix.platform_outfit import draw_platform_torso, draw_platform_leg, draw_platform_arm
-from sparkpix.platform_weapon import draw_weapon
-from sparkpix import rig
+from afirepix.jrpg_face import JrpgHeadLook  # JRPG track
+from afirepix.platform_face import FighterHeadLook
+from afirepix.platform_outfit import draw_platform_torso, draw_platform_leg, draw_platform_arm
+from afirepix.platform_weapon import draw_weapon
+from afirepix import rig
 
 INK = "#141820"
 

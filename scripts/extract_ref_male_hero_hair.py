@@ -12,7 +12,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 SRC = ROOT / "pixel-art" / "_study" / "male_hero_ref" / "design" / "source_1x.png"
-OUT = ROOT / "scripts" / "sparkpix" / "ref_male_hero_hair.json"
+OUT = ROOT / "scripts" / "afirepix" / "ref_male_hero_hair.json"
 
 HAIR_RGB = {
     (0x4C, 0x26, 0x41): 0,
@@ -23,7 +23,7 @@ HAIR_RGB = {
 }
 # Stamp origin = design facial landmark (``P128.face`` / ``ref_male_hero_landmarks.json``).
 def _face_anchor() -> tuple[int, int]:
-    from sparkpix.platform_style import face_anchor_at_rest
+    from afirepix.platform_style import face_anchor_at_rest
 
     return face_anchor_at_rest()
 

@@ -20,7 +20,7 @@ For **128×128** reference-strip fighters (scarf hero, full 10-frame loco), use 
 | run | 6 frames, +lean, larger stride |
 | jump | 6 frames: squash → takeoff → apex (feet off ground) → fall → land squash |
 | dash | 6–8 frames: crouch → burst with **ghosts behind** + wisps → brake → recover |
-| attack | **11** frames: ready → crouch/hilt → **spark** → snap smear → **lingering arc** → recover, `loop=false` |
+| attack | **11** frames: ready → crouch/hilt → **afire** → snap smear → **lingering arc** → recover, `loop=false` |
 
 ## Reference implementation
 

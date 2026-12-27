@@ -16,10 +16,10 @@ from typing import List, Tuple
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from sparkpix import Sprite, ramp  # noqa: E402
-from sparkpix import character as ch  # noqa: E402
-from sparkpix import rig  # noqa: E402
-from sparkpix.hero_config import (  # noqa: E402
+from afirepix import Sprite, ramp  # noqa: E402
+from afirepix import character as ch  # noqa: E402
+from afirepix import rig  # noqa: E402
+from afirepix.hero_config import (  # noqa: E402
     AnimationPlan,
     CharacterPalette,
     ClipSpec,
@@ -27,14 +27,14 @@ from sparkpix.hero_config import (  # noqa: E402
     JrpgHeroKnobs,
     validate_knobs,
 )
-from sparkpix.jrpg_face import JrpgHeadLook  # noqa: E402
-from sparkpix.platform_outfit import (  # noqa: E402
+from afirepix.jrpg_face import JrpgHeadLook  # noqa: E402
+from afirepix.platform_outfit import (  # noqa: E402
     draw_jrpg_arm,
     draw_jrpg_chest_bridge,
     draw_jrpg_leg,
     draw_jrpg_torso,
 )
-from sparkpix.q_style import FOOT_Y, KNEE_Y, MIN_HEIGHT_FILL, Q64  # noqa: E402
+from afirepix.q_style import FOOT_Y, KNEE_Y, MIN_HEIGHT_FILL, Q64  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 W, H = 64, 64
@@ -262,10 +262,10 @@ def main() -> None:
     s.preview(OUT / "preview_sheet.png", scale=4, grid=True, matte=matte)
     KNOBS.animation.tag_on_sprite(s)
     s.save_gif(OUT / f"{NAME}_all.gif", scale=4)
-    s.save_spritesheet(OUT / NAME, columns=10, padding=0, spark_json=True)
-    s.save_project(OUT / f"{NAME}.sparkpix.json")
+    s.save_spritesheet(OUT / NAME, columns=10, padding=0, afire_json=True)
+    s.save_project(OUT / f"{NAME}.afirepix.json")
 
-    from sparkpix.quality import build_quality_meta, critique_atlas_dir, format_report, write_quality_sidecar
+    from afirepix.quality import build_quality_meta, critique_atlas_dir, format_report, write_quality_sidecar
 
     write_quality_sidecar(
         OUT,

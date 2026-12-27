@@ -17,11 +17,11 @@ from typing import List, Tuple
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from sparkpix import Sprite  # noqa: E402
-from sparkpix.color import parse_color  # noqa: E402
-from sparkpix import character as ch  # noqa: E402
-from sparkpix import rig  # noqa: E402
-from sparkpix.hero_config import (  # noqa: E402
+from afirepix import Sprite  # noqa: E402
+from afirepix.color import parse_color  # noqa: E402
+from afirepix import character as ch  # noqa: E402
+from afirepix import rig  # noqa: E402
+from afirepix.hero_config import (  # noqa: E402
     AnimationPlan,
     CharacterPalette,
     ClipSpec,
@@ -30,14 +30,14 @@ from sparkpix.hero_config import (  # noqa: E402
     PLATFORM_CLIP_TABLE,
     validate_knobs,
 )
-from sparkpix.platform_fighter import (  # noqa: E402
+from afirepix.platform_fighter import (  # noqa: E402
     PlatformFighterDrawConfig,
     draw_platform_fighter_frame,
     preserve_rgb_from_colors,
 )
-from sparkpix.platform_style import FACE_REL_DY, face_anchor_from_head  # noqa: E402
-from sparkpix.platform_face import FighterHeadLook  # noqa: E402
-from sparkpix.platform_style import FOOT_Y, MIN_HEIGHT_FILL, P128, SCARF_TIP_NUDGE_DX  # noqa: E402
+from afirepix.platform_style import FACE_REL_DY, face_anchor_from_head  # noqa: E402
+from afirepix.platform_face import FighterHeadLook  # noqa: E402
+from afirepix.platform_style import FOOT_Y, MIN_HEIGHT_FILL, P128, SCARF_TIP_NUDGE_DX  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 W, H = 128, 128
@@ -387,7 +387,7 @@ def main() -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     matte = "#343848"
-    from sparkpix.export import save_png
+    from afirepix.export import save_png
 
     s.use(frame=0)
     save_png(s.flatten_frame(0), OUT / "frame0_art.png", scale=1)
@@ -420,10 +420,10 @@ def main() -> None:
     s.use(frame=combo_start).preview(OUT / "preview_combo.png", scale=8, matte=matte)
     s.preview(OUT / "preview_sheet.png", scale=2, grid=True, matte=matte)
     s.save_gif(OUT / f"{NAME}_all.gif", scale=2)
-    s.save_spritesheet(OUT / NAME, columns=12, padding=0, spark_json=True)
-    s.save_project(OUT / f"{NAME}.sparkpix.json")
+    s.save_spritesheet(OUT / NAME, columns=12, padding=0, afire_json=True)
+    s.save_project(OUT / f"{NAME}.afirepix.json")
 
-    from sparkpix.quality import build_quality_meta, critique_atlas_dir, format_report, write_quality_sidecar
+    from afirepix.quality import build_quality_meta, critique_atlas_dir, format_report, write_quality_sidecar
 
     write_quality_sidecar(
         OUT,

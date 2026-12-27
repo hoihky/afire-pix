@@ -62,7 +62,7 @@ Disable clips: `AnimationPlan.from_table(..., disable={"run"})` or omit from cus
 
 ## Rig parameters
 
-- Skeleton: `Q64` via `sparkpix.q_style` (`FOOT_Y`, `KNEE_Y`)
+- Skeleton: `Q64` via `afirepix.q_style` (`FOOT_Y`, `KNEE_Y`)
 - Fields: `dy`, `lean`, `squash`, full leg/arm/head chain
 - Always `finalize()` → `rig.apply_shift` before draw
 - Layer order: shadow → back leg → back arm → torso → bridge → front leg → head → front arm → outline
@@ -72,14 +72,16 @@ Disable clips: `AnimationPlan.from_table(..., disable={"run"})` or omit from cus
 ## Export
 
 - Out dir: `pixel-art/ref_youth/out/`
-- Atlas: `ref_youth.png` + Spark JSON, **columns=10**
+- Atlas: `ref_youth.png` + Afire JSON, **columns=10**
 - Previews: `preview_idle.png` (8×, matte `#343848`), `preview_sheet.png` (4× grid)
-- Quality sidecar: `ref_youth.spark-quality.json` with `outline_ink`, `foot_y`, `critique_frames=[0]`
+- Quality sidecar: `ref_youth.afire-quality.json` with `outline_ink`, `foot_y`, `critique_frames=[0]`
 
 ```bash
+python -m afirepix ship ref_youth
+# or stepwise:
 PYTHONPATH=scripts python3 pixel-art/ref_youth/build.py
-PYTHONPATH=scripts python3 scripts/critique.py pixel-art/ref_youth/out
-python -m sparkpix validate pixel-art/ref_youth/out
+python -m afirepix critique pixel-art/ref_youth/out
+python -m afirepix validate pixel-art/ref_youth/out
 ```
 
 ---

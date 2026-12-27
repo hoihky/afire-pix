@@ -58,8 +58,8 @@ For **128×128 platform fighters**, swap track row and clip table per [platform-
 
 ## Export
 
-- `pixel-art/forest_scout/out/` — PNG atlas + `.spark-atlas.json`
-- Spark deploy path: `assets/sprites/spark_pix/forest_scout/` (document in README)
+- `pixel-art/forest_scout/out/` — PNG atlas + `.afire-atlas.json`
+- Afire deploy path: `assets/sprites/afire_pix/forest_scout/` (document in README)
 
 ## Anti-patterns
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate spark-pix outputs (PNG atlases + manifest)."""
+"""Validate afire-pix outputs (PNG atlases + manifest)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
-from sparkpix.validate_atlas import validate_atlas_dir
+from afirepix.validate_atlas import validate_atlas_dir
 
 
 def main(argv: list[str]) -> int:

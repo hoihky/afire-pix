@@ -57,15 +57,17 @@ Desktop.ini
 .pydevproject
 .settings/
 
-# Cursor local state (not the skill repo itself)
-.cursor/
+# Cursor local state (keep committed project skills)
+.cursor/*
+!.cursor/skills/
+!.cursor/skills/**/
 
-# --- spark-pix generated art ---
+# --- afire-pix generated art ---
 pixel-art/**/out/
 pixel-art/_study/
 
 # Optional: keep repo small; regenerate with build.py
-# pixel-art/**/*.sparkpix.json
+# pixel-art/**/*.afirepix.json
 
 # --- Packaging ---
 *.manifest

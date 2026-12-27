@@ -22,18 +22,19 @@ Recolor by editing `PALETTE` in `build.py` only — hair stamps palette-swap via
 
 ## Clips
 
-See `PLATFORM_CLIP_TABLE` in `scripts/sparkpix/hero_config.py` (idle/walk/run/jump/fall/dash/combo).
+See `PLATFORM_CLIP_TABLE` in `scripts/afirepix/hero_config.py` (idle/walk/run/jump/fall/dash/combo).
 
-## Build
+## Build & ship
 
 ```bash
 python3 scripts/scarf_keys_from_strips.py    # refresh scarf_keys.json from study strips
 python3 scripts/extract_ref_male_hero_hair.py
 python3 scripts/extract_ref_male_hero_face.py
+python -m afirepix extract scarf --study pixel-art/_study/male_hero_ref --out scripts/afirepix/ref_male_hero_scarf.json
 PYTHONPATH=scripts python3 scripts/calibrate_p128_from_design.py  # landmarks JSON
-PYTHONPATH=scripts python3 pixel-art/male_hero/build.py
-PYTHONPATH=scripts python3 scripts/critique.py pixel-art/male_hero/out
-python3 scripts/parity_male_hero.py
+python -m afirepix ship male_hero
+# or: python3 scripts/parity_male_hero.py
 ```
 
-Outputs: `out/preview_idle.png` (8×), atlas `male_hero.spark-atlas.json`, `frame0_art.png`.
+Outputs: `out/preview_idle.png` (8×), atlas `male_hero.afire-atlas.json`, `frame0_art.png`.  
+Ship pipeline: [references/ship-pipeline.md](../../references/ship-pipeline.md).

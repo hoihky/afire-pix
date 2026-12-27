@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "pixel-art" / "_study" / "male_hero_ref" / "design" / "source_1x.png"
-OUT = ROOT / "scripts" / "sparkpix" / "ref_male_hero_face.json"
+OUT = ROOT / "scripts" / "afirepix" / "ref_male_hero_face.json"
 
 def _face_anchor() -> tuple[int, int]:
     import sys
@@ -19,7 +19,7 @@ def _face_anchor() -> tuple[int, int]:
 
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root / "scripts"))
-    from sparkpix.platform_style import face_anchor_at_rest
+    from afirepix.platform_style import face_anchor_at_rest
 
     return face_anchor_at_rest()
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>spark-pix — Pixel art toolkit &amp; Cursor agent skill for Spark</title>
-  <meta name="description" content="spark-pix creates production-ready 2D pixel sprite sheets, animation atlases, and Tiled tilesets for real games. Python, Pillow, Spark engine export, Cursor agent skill.">
+  <title>afire-pix — Pixel art toolkit &amp; Cursor agent skill for Afire</title>
+  <meta name="description" content="afire-pix creates production-ready 2D pixel sprite sheets, animation atlases, and Tiled tilesets for real games. Python, Pillow, Afire engine export, Cursor agent skill.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,15 +15,15 @@
 <body>
   <div class="site">
     <header class="topbar">
-      <a href="index.html" class="brand">spark-pix</a>
+      <a href="index.html" class="brand">afire-pix</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="#overview">Overview</a>
         <a href="#workflow">Workflow</a>
         <a href="#toolkit">Toolkit</a>
-        <a href="#spark">Spark export</a>
+        <a href="#afire">Afire export</a>
         <a href="#quick-start">Quick start</a>
-        <a href="https://github.com/hoihky/spark-pix" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://hoihky.github.io/spark/" target="_blank" rel="noopener">Spark Engine</a>
+        <a href="https://github.com/hoihky/afire-pix" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://hoihky.github.io/afire/" target="_blank" rel="noopener">Afire Engine</a>
       </nav>
     </header>
 
@@ -32,23 +32,23 @@
         <section class="hero" id="top">
           <img
             class="hero-logo"
-            src="media/spark-pix-logo.svg"
-            alt="spark-pix logo"
+            src="media/afire-pix-logo.svg"
+            alt="afire-pix logo"
             width="120"
             height="120"
           >
           <div class="hero-text">
-            <h1>spark-pix</h1>
+            <h1>afire-pix</h1>
             <p class="hero-tagline">
-              <strong>spark-pix</strong> is a <strong>Cursor agent skill</strong> and <strong>Python</strong> toolkit
+              <strong>afire-pix</strong> is a <strong>Cursor agent skill</strong> and <strong>Python</strong> toolkit
               for <strong>production-ready 2D pixel game art</strong> with <strong>Pillow</strong>: character sprite sheets,
               flipbook animation, terrain tilesets, and projectiles at <strong>1×</strong> for real games. Every asset is a
               regenerable <code>build.py</code> that exports PNG atlases, GIF previews, and
-              <code>.spark-atlas.json</code> manifests for the
-              <a href="https://hoihky.github.io/spark/">Spark game engine</a> <code>SpriteAnimatorComponent</code>.
+              <code>.afire-atlas.json</code> manifests for the
+              <a href="https://hoihky.github.io/afire/">Afire game engine</a> <code>SpriteAnimatorComponent</code>.
             </p>
             <div class="hero-links">
-              <a href="https://github.com/hoihky/spark-pix" target="_blank" rel="noopener">GitHub repository</a>
+              <a href="https://github.com/hoihky/afire-pix" target="_blank" rel="noopener">GitHub repository</a>
               <a href="#quick-start">Quick start</a>
               <a href="#documentation">Further reading</a>
               <a href="#toolkit">Repository layout</a>
@@ -59,7 +59,7 @@
         <section id="overview">
           <h2 class="section-title">Overview</h2>
           <p>
-            spark-pix targets <strong>shippable indie quality</strong> for Spark’s 2D stack: uniform-grid sprite sheets,
+            afire-pix targets <strong>shippable indie quality</strong> for Afire’s 2D stack: uniform-grid sprite sheets,
             nearest-filter 1× textures, and Tiled TSX tilesets with gameplay properties. The skill enforces brief →
             rig-based drawing → 8× preview critique (≥2 passes) → validate → ship—without external paint tools or
             diffusion models.
@@ -68,7 +68,7 @@
           <div class="pillar-grid">
             <article class="pillar-card">
               <h3>Production bar</h3>
-              <p>Readable silhouettes at 1×, stable animation pivots, 8–24 color palettes, named clips for code, and <code>sparkpix validate</code> before deploy.</p>
+              <p>Readable silhouettes at 1×, stable animation pivots, 8–24 color palettes, named clips for code, and <code>afirepix validate</code> before deploy.</p>
             </article>
             <article class="pillar-card">
               <h3>Regenerable source</h3>
@@ -79,12 +79,12 @@
               <p>64×64 side RPG heroes use filled limbs (≥2 px), rig-driven poses, and <code>humanoid-hero</code> rules—not stick figures or slime-scale templates.</p>
             </article>
             <article class="pillar-card">
-              <h3>Spark-ready export</h3>
-              <p><code>save_spritesheet()</code> writes <code>*.spark-atlas.json</code> aligned with <code>SpriteAnimatorComponent</code> uniform grids (frame 0 = bottom-left).</p>
+              <h3>Afire-ready export</h3>
+              <p><code>save_spritesheet()</code> writes <code>*.afire-atlas.json</code> aligned with <code>SpriteAnimatorComponent</code> uniform grids (frame 0 = bottom-left).</p>
             </article>
             <article class="pillar-card">
               <h3>Agent + CLI</h3>
-              <p>Load <code>SKILL.md</code> in Cursor, or run <code>python -m sparkpix</code> for validate, palette, manifest, and reference study helpers.</p>
+              <p>Load <code>SKILL.md</code> in Cursor, or run <code>python -m afirepix</code> for validate, palette, manifest, and reference study helpers.</p>
             </article>
           </div>
 
@@ -92,7 +92,7 @@
             <li>Python 3.10+</li>
             <li>Pillow</li>
             <li>Cursor Agent Skill</li>
-            <li>Spark 2D sprites</li>
+            <li>Afire 2D sprites</li>
             <li>Sprite atlases</li>
             <li>Tiled TSX</li>
             <li>Flipbook GIF</li>
@@ -106,14 +106,14 @@
           <div class="mermaid-wrap">
             <pre class="mermaid">
 flowchart LR
-    Brief[Brief &amp; references] --> Build[build.py + sparkpix API]
+    Brief[Brief &amp; references] --> Build[build.py + afirepix API]
     Build --> Run[Run script]
     Run --> Preview[preview PNG / GIF]
     Preview --> Critique{Silhouette OK?}
     Critique -->|no| Build
-    Critique -->|yes| Validate[sparkpix validate]
-    Validate --> Ship[PNG + spark-atlas.json]
-    Ship --> Spark[Spark assets/sprites/]
+    Critique -->|yes| Validate[afirepix validate]
+    Validate --> Ship[PNG + afire-atlas.json]
+    Ship --> Afire[Afire assets/sprites/]
             </pre>
           </div>
         </section>
@@ -127,8 +127,8 @@ flowchart LR
               <tr><th>Module / CLI</th><th>Role</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>scripts/sparkpix/</code></td><td><code>Sprite</code> canvas, colors, export, tilesets, validation.</td></tr>
-              <tr><td><code>python -m sparkpix</code></td><td><code>validate</code>, <code>palette</code>, <code>manifest</code>, <code>study</code>.</td></tr>
+              <tr><td><code>scripts/afirepix/</code></td><td><code>Sprite</code> canvas, colors, export, tilesets, validation.</td></tr>
+              <tr><td><code>python -m afirepix</code></td><td><code>validate</code>, <code>palette</code>, <code>manifest</code>, <code>study</code>.</td></tr>
               <tr><td><code>scripts/validate.py</code></td><td>Atlas dimension checks (also via CLI).</td></tr>
             </tbody>
           </table>
@@ -141,9 +141,9 @@ flowchart LR
             <tbody>
               <tr><td><code>SKILL.md</code></td><td>Cursor agent instructions and routing to references.</td></tr>
               <tr><td><code>pixel-art/</code></td><td>Per-asset <code>build.py</code> projects (hero, robot, examples).</td></tr>
-              <tr><td><code>references/</code></td><td>Humanoid rules, techniques, Spark export, paths &amp; privacy.</td></tr>
-              <tr><td><code>spark-integration/</code></td><td>Notes for Spark C++ atlas loader and demo menu entry.</td></tr>
-              <tr><td><code>assets/for-spark/</code></td><td>Small bundled sample atlases (regenerate from examples).</td></tr>
+              <tr><td><code>references/</code></td><td>Humanoid rules, techniques, Afire export, paths &amp; privacy.</td></tr>
+              <tr><td><code>afire-integration/</code></td><td>Notes for Afire C++ atlas loader and demo menu entry.</td></tr>
+              <tr><td><code>assets/for-afire/</code></td><td>Small bundled sample atlases (regenerate from examples).</td></tr>
             </tbody>
           </table>
 
@@ -151,23 +151,23 @@ flowchart LR
           <ul class="demo-list">
             <li><code>pixel-art/vanguard_hero/</code> — <strong>production</strong> side-view RPG swordsman (idle, walk, run, attack, jump, die)</li>
             <li><code>pixel-art/robot_ranger/</code> — <strong>production</strong> mech with shoot clip + <code>bullets/bolt.png</code></li>
-            <li><code>pixel-art/example_tiles/</code> — <strong>production</strong> TSX tileset with Spark walk/collision props</li>
+            <li><code>pixel-art/example_tiles/</code> — <strong>production</strong> TSX tileset with Afire walk/collision props</li>
             <li><code>pixel-art/example_slime/</code> — minimal API sample (not a humanoid quality target)</li>
           </ul>
         </section>
 
-        <section id="spark">
-          <h2 class="section-title">Spark engine integration</h2>
+        <section id="afire">
+          <h2 class="section-title">Afire engine integration</h2>
           <p>
-            Copy built PNG + <code>*.spark-atlas.json</code> into your Spark tree at
+            Copy built PNG + <code>*.afire-atlas.json</code> into your Afire tree at
             <code>assets/sprites/&lt;pack-id&gt;/</code> (sibling repo convention:
-            <code>../spark/assets/sprites/</code>). Load with
-            <code>TryLoadSparkPixAtlasManifest</code> or wire clips manually—see
-            <code>spark-integration/INTEGRATION.md</code> and <code>references/spark-export.md</code> in the repo checkout.
+            <code>../afire/assets/sprites/</code>). Load with
+            <code>TryLoadAfirePixAtlasManifest</code> or wire clips manually—see
+            <code>afire-integration/INTEGRATION.md</code> and <code>references/afire-export.md</code> in the repo checkout.
           </p>
           <p>
-            SparkDemo includes menu entry <strong>Spark-pix atlas</strong> (demo #30) for sample slime atlases when
-            the engine is built with bundled <code>assets/sprites/spark_pix/</code> content.
+            AfireDemo includes menu entry <strong>Afire-pix atlas</strong> (demo #30) for sample slime atlases when
+            the engine is built with bundled <code>assets/sprites/afire_pix/</code> content.
           </p>
         </section>
 
@@ -180,11 +180,11 @@ pip install -e .
 
 # Production-style hero (recommended)
 PYTHONPATH=scripts python3 pixel-art/vanguard_hero/build.py
-python -m sparkpix validate pixel-art/vanguard_hero/out
+python -m afirepix validate pixel-art/vanguard_hero/out
 
 # Minimal API smoke test
 PYTHONPATH=scripts python3 pixel-art/example_slime/build.py
-python -m sparkpix validate pixel-art/example_slime/out</code></pre>
+python -m afirepix validate pixel-art/example_slime/out</code></pre>
           <p>Install the skill in Cursor from this repo (<code>SKILL.md</code>). Before sharing code, run <code>./scripts/audit_privacy.sh</code>.</p>
         </section>
 
@@ -200,27 +200,27 @@ python -m sparkpix validate pixel-art/example_slime/out</code></pre>
               <tr><td><code>references/patterns.md</code></td><td>Canvas sizes, tiles, atlas layout</td></tr>
               <tr><td><code>references/humanoid-hero.md</code></td><td>Hero proportions and anti-patterns</td></tr>
               <tr><td><code>references/animation.md</code></td><td>Frame counts, timing, puppeting</td></tr>
-              <tr><td><code>references/spark-export.md</code></td><td>Atlas and TSX export formats</td></tr>
+              <tr><td><code>references/afire-export.md</code></td><td>Atlas and TSX export formats</td></tr>
               <tr><td><code>references/paths-and-privacy.md</code></td><td>No committed absolute paths or secrets</td></tr>
               <tr><td><code>README.md</code></td><td>Install, CLI, and skill usage</td></tr>
               <tr><td><code>SKILL.md</code></td><td>Cursor agent skill entry point</td></tr>
               <tr><td><code>LICENSE</code></td><td>MIT license text</td></tr>
             </tbody>
           </table>
-          <p>External Spark docs:</p>
+          <p>External Afire docs:</p>
           <ul class="demo-list">
-            <li><a href="https://hoihky.github.io/spark/">Spark documentation</a> — engine architecture, 2D sprites, tilemaps</li>
-            <li><a href="https://hoihky.github.io/spark/programming-guide/site/2-2d-graphics/01-sprites.html">Spark sprites guide</a> — runtime sprite components</li>
-            <li><a href="https://github.com/hoihky/spark" target="_blank" rel="noopener">Spark on GitHub</a></li>
+            <li><a href="https://hoihky.github.io/afire/">Afire documentation</a> — engine architecture, 2D sprites, tilemaps</li>
+            <li><a href="https://hoihky.github.io/afire/programming-guide/site/2-2d-graphics/01-sprites.html">Afire sprites guide</a> — runtime sprite components</li>
+            <li><a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire on GitHub</a></li>
           </ul>
         </section>
 
         <footer class="site-footer">
           <p>
-            <a href="https://github.com/hoihky/spark-pix" target="_blank" rel="noopener">spark-pix on GitHub</a>
+            <a href="https://github.com/hoihky/afire-pix" target="_blank" rel="noopener">afire-pix on GitHub</a>
             · MIT License
-            · <a href="https://hoihky.github.io/spark/" target="_blank" rel="noopener">Spark Game Engine</a>
-            · <a href="https://github.com/hoihky/spark" target="_blank" rel="noopener">Spark on GitHub</a>
+            · <a href="https://hoihky.github.io/afire/" target="_blank" rel="noopener">Afire Game Engine</a>
+            · <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire on GitHub</a>
           </p>
         </footer>
       </div>
@@ -232,7 +232,7 @@ python -m sparkpix validate pixel-art/example_slime/out</code></pre>
           <li><a href="#workflow">Workflow</a></li>
           <li><a href="#toolkit">Toolkit</a></li>
           <li class="toc-h3"><a href="#toolkit">Sample projects</a></li>
-          <li><a href="#spark">Spark export</a></li>
+          <li><a href="#afire">Afire export</a></li>
           <li><a href="#quick-start">Quick start</a></li>
           <li><a href="#documentation">Further reading</a></li>
         </ul>

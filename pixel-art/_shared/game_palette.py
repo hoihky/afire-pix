@@ -1,6 +1,6 @@
 """Re-export shared palette for build scripts (add repo ``scripts/`` to sys.path)."""
 
-from sparkpix.game_palette import (  # noqa: F401
+from afirepix.game_palette import (  # noqa: F401
     ACCENT_GOLD,
     ACCENT_GREEN,
     ACCENT_RED,
@@ -14,7 +14,7 @@ from sparkpix.game_palette import (  # noqa: F401
     PAPER,
     SHADOW,
     SKIN,
-    SPARK_GAME,
+    AFIRE_GAME,
     STONE,
     TRANSPARENT,
     WATER,
